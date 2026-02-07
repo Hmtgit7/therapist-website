@@ -1,36 +1,32 @@
-"use client";
+import { RefObject, useEffect, useState } from 'react';
 
-import { useEffect, useState, RefObject } from "react";
-
-interface UseIntersectionObserverProps {
-    threshold?: number;
+interface IntersectionObserverOptions {
+    threshold?: number | number[];
     root?: Element | null;
     rootMargin?: string;
 }
 
 export function useIntersectionObserver(
-    elementRef: RefObject<Element>,
-    { threshold = 0.1, root = null, rootMargin = "0px" }: UseIntersectionObserverProps = {}
+    ref: RefObject<Element | null>,
+    options: IntersectionObserverOptions = {}
 ): boolean {
     const [isIntersecting, setIsIntersecting] = useState(false);
 
     useEffect(() => {
-        const element = elementRef.current;
+        const element = ref.current;
+
         if (!element) return;
 
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                setIsIntersecting(entry.isIntersecting);
-            },
-            { threshold, root, rootMargin }
-        );
+        const observer = new IntersectionObserver(([entry]) => {
+            setIsIntersecting(entry.isIntersecting);
+        }, options);
 
         observer.observe(element);
 
         return () => {
             observer.disconnect();
         };
-    }, [elementRef, threshold, root, rootMargin]);
+    }, [ref, options.threshold, options.root, options.rootMargin]);
 
     return isIntersecting;
 }
