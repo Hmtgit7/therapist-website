@@ -1,0 +1,299 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   CSS VARIABLES - Theme Colors
+   ============================================ */
+:root {
+  /* Core Colors - Therapy Theme (Teal + Warm Gold) */
+  --background: #FAFAF8;
+  --foreground: #2C3E40;
+
+  /* Card & Surfaces */
+  --card: #FFFFFF;
+  --card-foreground: #2C3E40;
+  --popover: #FFFFFF;
+  --popover-foreground: #2C3E40;
+
+  /* Primary (Trust & Calm - Teal) */
+  --primary: #4A7C7E;
+  --primary-foreground: #FFFFFF;
+  --primary-hover: #3D6668;
+
+  /* Secondary (Warmth - Beige) */
+  --secondary: #F4EDE4;
+  --secondary-foreground: #2C3E40;
+
+  /* Accent (Energy - Warm Gold) */
+  --accent: #D4A574;
+  --accent-foreground: #2C3E40;
+
+  /* Muted & Subtle */
+  --muted: #F4EDE4;
+  --muted-foreground: #6B7577;
+
+  /* Borders & Inputs */
+  --border: #E8DFD5;
+  --input: #E8DFD5;
+  --ring: #4A7C7E;
+
+  /* States */
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+
+  /* Chart Colors */
+  --chart-1: #4A7C7E;
+  --chart-2: #D4A574;
+  --chart-3: #8BA9AA;
+  --chart-4: #E5C9A8;
+  --chart-5: #F4EDE4;
+
+  /* Border Radius */
+  --radius: 0.75rem;
+}
+
+/* Dark Mode (if needed) */
+.dark {
+  --background: #1A2526;
+  --foreground: #F4EDE4;
+  --card: #243435;
+  --card-foreground: #F4EDE4;
+  --popover: #243435;
+  --popover-foreground: #F4EDE4;
+  --primary: #5A9295;
+  --primary-foreground: #FFFFFF;
+  --primary-hover: #4A7C7E;
+  --secondary: #2C3E40;
+  --secondary-foreground: #F4EDE4;
+  --muted: #2C3E40;
+  --muted-foreground: #8BA9AA;
+  --accent: #D4A574;
+  --accent-foreground: #F4EDE4;
+  --border: #3D5052;
+  --input: #3D5052;
+  --ring: #5A9295;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+}
+
+/* ============================================
+   THEME CONFIGURATION
+   ============================================ */
+@theme inline {
+  /* Typography */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  /* Color Mappings */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Radius Scales */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+
+  /* Focus visible styles */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4EDE4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4A7C7E;
+  border-radius: 6px;
+  border: 2px solid #F4EDE4;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3D6668;
+}
+
+/* Firefox Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4A7C7E #F4EDE4;
+}
+
+/* ============================================
+   TEXT SELECTION
+   ============================================ */
+::selection {
+  background-color: #4A7C7E;
+  color: #FAFAF8;
+}
+
+::-moz-selection {
+  background-color: #4A7C7E;
+  color: #FAFAF8;
+}
+
+/* ============================================
+   CUSTOM UTILITIES
+   ============================================ */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes blob {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+/* Animation Classes */
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+.animate-bounce {
+  animation: bounce 2s infinite;
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}

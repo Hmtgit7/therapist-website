@@ -1,0 +1,11 @@
+# Allow all crawlers
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://drmayareynolds.com/sitemap.xml
+
+# Disallow admin/private areas (if any)
+User-agent: *
+Disallow: /api/
+Disallow: /_next/
