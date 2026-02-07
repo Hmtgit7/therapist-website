@@ -38,7 +38,7 @@ export function About() {
                     <div className="relative mx-auto w-full max-w-md">
                         <div className="relative aspect-square overflow-hidden rounded-[60px]">
                             <Image
-                                src="/new/about.jpg"
+                                src="/images/about.jpg"
                                 alt={`${THERAPIST_INFO.name} in her Santa Monica therapy office`}
                                 fill
                                 className="object-cover"

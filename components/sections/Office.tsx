@@ -45,7 +45,7 @@ export function Office() {
                         {/* Main Image */}
                         <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
                             <Image
-                                src="/new/office-1.jpg"
+                                src="/images/office-1.jpg"
                                 alt="Dr. Maya Reynolds' therapy office in Santa Monica"
                                 fill
                                 className="object-cover"
@@ -58,7 +58,7 @@ export function Office() {
                         <div className="grid grid-cols-2 gap-6">
                             <div className="relative aspect-square overflow-hidden rounded-2xl">
                                 <Image
-                                    src="/new/office-2.jpg"
+                                    src="/images/office-2.jpg"
                                     alt="Comfortable seating area"
                                     fill
                                     className="object-cover"
@@ -68,7 +68,7 @@ export function Office() {
                             </div>
                             <div className="relative aspect-square overflow-hidden rounded-2xl">
                                 <Image
-                                    src="/new/office-3.jpg"
+                                    src="/images/office-3.jpg"
                                     alt="Private therapy room"
                                     fill
                                     className="object-cover"

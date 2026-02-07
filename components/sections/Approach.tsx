@@ -30,7 +30,7 @@ export function Approach() {
                     <div className="relative mx-auto w-full max-w-md">
                         <div className="relative aspect-[4/5] overflow-hidden rounded-[60px]">
                             <Image
-                                src="/new/approach.jpg"
+                                src="/images/approach.jpg"
                                 alt="Peaceful therapy space at Dr. Maya Reynolds' office"
                                 fill
                                 className="object-cover"

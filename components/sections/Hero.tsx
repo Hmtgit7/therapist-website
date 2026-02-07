@@ -110,7 +110,7 @@ export function Hero() {
 
               <div className="relative aspect-[3/4] w-full max-w-lg overflow-hidden rounded-[40%_60%_60%_40%/60%_40%_60%_40%] border-4 border-background shadow-2xl lg:ml-auto">
                 <Image
-                  src="/new/hero.jpeg"
+                  src="/images/hero.jpg"
                   alt={`${THERAPIST_INFO.name}, Licensed Psychologist in Santa Monica, California`}
                   fill
                   priority
